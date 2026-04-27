@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mabar Yuk 😎</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 90%;
+  max-width: 350px;
+  position: relative;
+}
+
+/* TEXT */
+h2 {
+  font-size: 20px;
+}
+
+p {
+  font-size: 14px;
+}
+
+/* INPUT */
+input {
+  width: 90%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #94a3b8;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* MAIN */
+#main { display:none; }
+
+#pesan {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+/* tombol goyang */
+#gas {
+  animation: goyang 0.6s infinite alternate;
+}
+
+@keyframes goyang {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+/* tombol kabur */
+#kabur {
+  position: absolute;
+  width: auto;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* confetti */
+.confetti {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #94a3b8;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+  <h2>Login Dulu 😏</h2>
+  <input type="password" id="password" placeholder="kata rahasia...">
+  <button onclick="login()">Masuk</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- MAIN -->
+<div class="card" id="main">
+  <h2>Hai Kakaaa 😎</h2>
+  <p>Siap mabar?</p>
+
+  <button onclick="mulai()">Klik Ini 🎮</button>
+  <div id="pesan"></div>
+
+  <button id="gas" onclick="alert('Gas langsung login Roblox 😆🔥')">
+    GAS MABAR 🚀
+  </button>
+
+  <button id="kabur">GAMAUU</button>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+function login(){
+  let pass = document.getElementById("password").value;
+  if(pass === "zyan"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").style.display="block";
+  } else {
+    document.getElementById("error").innerHTML="Salah 😆";
+  }
+}
+
+function mulai(){
+  document.getElementById("sound").play();
+
+  let text = "INFOKAN MAINN ROBLOX KAKAAA 🎮🔥";
+  let i = 0;
+  document.getElementById("pesan").innerHTML="";
+
+  function ketik(){
+    if(i < text.length){
+      document.getElementById("pesan").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(ketik, 40);
+    }
+  }
+  ketik();
+  confetti();
+}
+
+function confetti(){
+  for(let i=0;i<30;i++){
+    let div=document.createElement("div");
+    div.classList.add("confetti");
+    div.style.left=Math.random()*100+"vw";
+    div.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(div);
+    setTimeout(()=>div.remove(),3000);
+  }
+}
+
+/* tombol kabur biar tetap di layar HP */
+let btn = document.getElementById("kabur");
+btn.addEventListener("touchstart", kabur);
+btn.addEventListener("mouseover", kabur);
+
+function kabur(){
+  let maxX = window.innerWidth - 100;
+  let maxY = window.innerHeight - 100;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+}
+</script>
+
+</body>
+</html>
